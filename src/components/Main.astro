@@ -1,0 +1,61 @@
+{
+  Array.from({ length: 4 }, (_, j) => (
+    <aside class='loader' style={`--j: ${j}`}>
+      {Array.from({ length: 20 }, (_, i) => (
+        <span class='container-circle' style={`--i: ${i}`} />
+      ))}
+    </aside>
+  ))
+}
+
+<style>
+  .loader {
+    position: relative;
+    transform: rotate(calc(var(--j) * 45deg));
+    --width-container-circle: 200px;
+
+    .container-circle {
+      width: var(--width-container-circle);
+      position: absolute;
+      top: 0;
+      left: calc(var(--width-container-circle) * -1);
+      transform-origin: right;
+      transform: rotate(calc(var(--i) * 18deg));
+
+      &::before {
+        content: '';
+        height: 0.9vmax;
+        width: 0.9vmax;
+        position: absolute;
+        left: 0;
+        border-radius: 50%;
+        color: #9370d8;
+        background-color: currentColor;
+        filter: blur(0.1vmax);
+        box-shadow:
+          0 0 1vmax currentColor,
+          0 0 2vmax currentColor,
+          0 0 3vmax currentColor;
+        animation: move 2s linear infinite;
+        animation-delay: calc(var(--i) * -0.1s);
+      }
+    }
+  }
+
+  @keyframes move {
+    0% {
+      opacity: 0%;
+      transform: translateX(var(--width-container-circle)) scale(1);
+    }
+    10% {
+      opacity: 100%;
+    }
+    90% {
+      opacity: 100%;
+    }
+    100% {
+      opacity: 0%;
+      transform: translateX(0) scale(0);
+    }
+  }
+</style>
